@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QuickFab · Capabilities</title>
+<meta name="description" content="QuickFab manufacturing capabilities: CNC milling and CNC turning. Finishes, tolerances and specifications.">
+<meta name="claude:search" content="QuickFab capabilities showcase: CNC milling (3- and 5-axis) and CNC turning (turn-mill). Finishes, tolerances and shop-floor videos.">
+<style>
+:root {
+  --ink: #1d1d1f; --muted: #6e6e73; --bg: #fff; --bg-alt: #f5f5f7; --line: #d2d2d7; --line-soft: #e8e8ed;
+  --accent: #0071e3; --dark: #000; --dark-2: #161617;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, Helvetica, Arial, sans-serif;
+  --radius: 22px; --wrap: 1120px; --ease: cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; line-height: 1.47; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; height: 52px; background: rgba(251,251,253,.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.08); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; letter-spacing: -.2px; margin-right: auto; }
+.brand svg { width: 24px; height: 24px; color: var(--accent); }
+.nav ul { display: flex; gap: 26px; list-style: none; font-size: 13px; }
+.nav ul a { color: rgba(0,0,0,.8); transition: color .2s; }
+.nav ul a:hover, .nav ul a.on { color: var(--accent); }
+
+/* Hero */
+.hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; background: #000; }
+.hero-bg, .hero-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-bg video { opacity: 0; transition: opacity 1s ease; }
+.hero-bg video.on { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.35), rgba(0,0,0,.78)); }
+.hero .inner { position: relative; z-index: 1; padding: 120px 22px; }
+.eyebrow { font-size: 21px; font-weight: 600; color: #2997ff; margin-bottom: 12px; }
+.display { font-size: clamp(44px, 8vw, 96px); font-weight: 700; letter-spacing: -.015em; line-height: 1.03; }
+.hero p.sub { font-size: clamp(19px, 2.2vw, 26px); color: rgba(255,255,255,.82); max-width: 720px; margin: 22px auto 0; line-height: 1.35; }
+.stats { display: flex; justify-content: center; gap: 56px; margin-top: 56px; flex-wrap: wrap; }
+.stats div { text-align: center; }
+.stats strong { display: block; font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+.stats span { font-size: 15px; color: rgba(255,255,255,.7); }
+
+/* Sections */
+section { padding: 120px 0; }
+.alt { background: var(--bg-alt); }
+.dark { background: var(--dark); color: #f5f5f7; }
+.headline { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -.02em; line-height: 1.07; }
+.center { text-align: center; }
+.lede { font-size: clamp(19px, 2vw, 24px); color: var(--muted); max-width: 760px; line-height: 1.4; margin-top: 16px; }
+.center .lede { margin-left: auto; margin-right: auto; }
+.dark .lede { color: #a1a1a6; }
+.kicker { font-size: 17px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.dark .kicker { color: #2997ff; }
+
+/* Overview tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 64px; }
+.tile { background: var(--bg-alt); border-radius: var(--radius); padding: 48px 32px 0; min-height: 520px; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; transition: transform .5s var(--ease); }
+.tile h3 { font-size: 40px; font-weight: 700; letter-spacing: -.5px; }
+.tile p { font-size: 21px; color: var(--muted); margin-top: 4px; }
+.tile .more { margin-top: 14px; color: var(--accent); font-size: 17px; }
+.tile .more::after { content: " \203A"; }
+.tile .art { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; padding: 36px 12% 56px; }
+.tile .art img { max-height: 250px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(0,0,0,.16)); }
+
+/* Process sections */
+.proc-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.proc-head.flip .media { order: -1; }
+.media { border-radius: var(--radius); overflow: hidden; background: #111; position: relative; aspect-ratio: 16 / 10; }
+.media video { width: 100%; height: 100%; object-fit: cover; }
+.media .tag { position: absolute; left: 16px; bottom: 14px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(0,0,0,.5); backdrop-filter: blur(8px); padding: 5px 12px; border-radius: 20px; }
+.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-soft); border-radius: 18px; overflow: hidden; margin-top: 64px; }
+.dark .highlights { background: #2a2a2d; }
+.highlights div { background: var(--bg); padding: 28px 24px; }
+.alt .highlights div { background: #fff; }
+.dark .highlights div { background: var(--dark-2); }
+.highlights strong { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.3px; }
+.highlights span { font-size: 15px; color: var(--muted); }
+.dark .highlights span { color: #a1a1a6; }
+.subs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.subs.four { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--bg-alt); border-radius: 18px; padding: 28px; }
+.alt .card { background: #fff; }
+.dark .card { background: var(--dark-2); }
+.card .num { display: block; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 18px; }
+.dark .card .num { color: #2997ff; }
+.panel.photo { background: var(--bg-alt); display: flex; align-items: center; justify-content: center; padding: 56px 14%; min-height: 360px; }
+.alt .panel.photo { background: #fff; }
+.dark .panel.photo { background: #f5f5f7; }
+.panel.photo img { max-height: 280px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(0,0,0,.16)); }
+.panel .part { background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 36px 12%; margin-bottom: 28px; }
+.alt .panel .part { background: var(--bg-alt); }
+.dark .panel .part { background: #f5f5f7; }
+.panel .part img { max-height: 200px; width: auto; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0,0,0,.16)); }
+.card h4 { font-size: 21px; font-weight: 700; }
+.card p { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.dark .card p { color: #a1a1a6; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.panel { background: var(--bg-alt); border-radius: 18px; padding: 32px; }
+.panel.photo { background: var(--bg-alt); }
+.alt .panel { background: #fff; }
+.dark .panel { background: var(--dark-2); }
+.panel h5 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 16px; }
+.dark .panel h5 { color: #86868b; }
+.mat-group { margin-bottom: 16px; }
+.mat-group b { display: block; font-size: 15px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 5px 12px; border-radius: 20px; background: #fff; border: 1px solid var(--line-soft); }
+.alt .chip { background: var(--bg-alt); border-color: transparent; }
+.dark .chip { background: #2a2a2d; border-color: transparent; color: #f5f5f7; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.dark th, .dark td { border-color: #2a2a2d; }
+th { font-weight: 600; width: 38%; padding-right: 16px; }
+td { color: var(--muted); }
+.dark td { color: #a1a1a6; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+.grid-table th, .grid-table td { width: auto; text-align: left; }
+.grid-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.wide { grid-column: 1 / -1; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 280px; grid-auto-flow: dense; gap: 12px; margin-top: 64px; }
+.gallery figure { border-radius: 18px; overflow: hidden; position: relative; background: #111; }
+.gallery figure.v { grid-column: span 4; grid-row: span 2; }
+.gallery figure.v.right { grid-column: 3 / span 4; }
+.gallery figure.ph { grid-column: span 2; background: #fff; }
+.gallery figure.ph { display: flex; align-items: center; justify-content: center; padding: 10px 10px 40px; }
+.gallery figure.ph.nocap { padding-bottom: 10px; }
+.gallery figure.ph img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.gallery figure.ph figcaption { color: var(--ink); background: rgba(255,255,255,.9); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.gallery figure.full { grid-column: 1 / -1; grid-row: span 2; }
+.gallery figure.p { grid-column: span 3; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; padding: 26px; }
+.gallery video { width: 100%; height: 100%; object-fit: cover; }
+.gallery figure.p img { max-height: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.14)); }
+.gallery figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(0,0,0,.5); padding: 4px 11px; border-radius: 20px; }
+.gallery figure.p figcaption { color: var(--ink); background: rgba(255,255,255,.85); }
+
+/* Machines */
+.machines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+.machine { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.machine .pic { height: 300px; display: flex; align-items: flex-end; justify-content: center; padding: 36px 32px 8px; background: #fff; }
+.machine .pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.machine .body { padding: 24px 24px 32px; border-top: 1px solid var(--line-soft); margin: 20px 24px 0; padding-left: 0; padding-right: 0; }
+.machine .type { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.machine h3 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; margin-top: 6px; line-height: 1.2; }
+.machine p { font-size: 16px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+/* Get in touch */
+.contact { text-align: center; }
+.contact .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 500; padding: 13px 26px; border-radius: 980px; transition: background .2s; }
+.contact .cta:hover { background: #0077ed; }
+.contact .ctas { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+.contact .ctas .cta { margin-top: 0; }
+.contact .cta.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.contact .cta.ghost:hover { background: rgba(0,113,227,.08); }
+.contact .mail { display: block; margin-top: 16px; font-size: 15px; color: var(--muted); }
+.contact .mail a { color: var(--accent); }
+.social { display: flex; justify-content: center; gap: 28px; margin-top: 48px; }
+.social a { color: #86868b; transition: color .2s, transform .2s; }
+.social a:hover { color: var(--accent); transform: translateY(-2px); }
+.social svg { width: 40px; height: 40px; display: block; }
+.social-label { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+footer { background: var(--bg-alt); padding: 40px 0 48px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 22px; }
+footer nav a:hover { color: var(--accent); }
+
+/* Motion */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 900px) {
+  .nav ul { display: none; }
+  section { padding: 84px 0; }
+  .tiles, .proc-head, .details, .duo { grid-template-columns: 1fr; }
+  .proc-head { gap: 36px; }
+  .proc-head.flip .media { order: 0; }
+  .tile { min-height: 440px; }
+  .tile .art img { max-height: 200px; }
+  .highlights { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+  .subs, .subs.four { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .gallery figure.v { grid-column: span 2; grid-row: span 2; }
+  .gallery figure.p, .gallery figure.ph { grid-column: span 1; }
+  .gallery figure.ph { grid-row: span 2; padding: 8px 8px 40px; }
+  .gallery figure.v.right { grid-column: span 2; }
+  .machines { grid-template-columns: 1fr; }
+  .machine .pic { height: 240px; }
+  .gallery figure.full { grid-column: span 2; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 12px; margin-top: 44px; }
+  .stats strong { font-size: 28px; }
+  .grid-table { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="QuickFab home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="currentColor"/><path d="M13.4 4.5L7 13.2h4.4l-.9 6.3 6.5-8.8h-4.5l.9-6.2z" fill="#fff"/></svg>
+      QuickFab
+    </a>
+    <ul id="navlinks">
+      <li><a href="#what">Capabilities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#machines">Machines</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-bg" id="reel" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="eyebrow">QuickFab capabilities</div>
+      <h1 class="display">Precision parts.<br>Milled and turned.</h1>
+      <p class="sub">CNC milling and CNC turning, from a single prototype to full production.</p>
+      <div class="stats">
+        <div><strong>2</strong><span>core processes</span></div>
+        <div><strong>From 1 day</strong><span>lead time</span></div>
+        <div><strong>ISO 2768</strong><span>tolerance standard</span></div>
+        <div><strong>1 to 10,000+</strong><span>parts per order</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap center">
+      <div class="kicker reveal">What we do</div>
+      <h2 class="headline reveal">Everything you need to make it real.</h2>
+      <p class="lede reveal">Two in-house machining processes, each with its own finishes, tolerances and inspection.</p>
+    </div>
+    <div class="wrap">
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="dark">
+    <div class="wrap center">
+      <div class="kicker reveal">On the shop floor</div>
+      <h2 class="headline reveal">See it being made.</h2>
+      <p class="lede reveal">Real machines, real parts. Milling and turning.</p>
+    </div>
+    <div class="wrap">
+      <div class="gallery" id="gal"></div>
+    </div>
+  </section>
+
+  <section id="machines" class="alt">
+    <div class="wrap center">
+      <div class="kicker reveal">Our machines</div>
+      <h2 class="headline reveal">Built on proven CNC machines.</h2>
+      <p class="lede reveal">Vertical machining centres and a CNC turning centre, running in-house.</p>
+    </div>
+    <div class="wrap">
+      <div class="machines" id="mach"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap center">
+      <div class="kicker reveal">Get in touch</div>
+      <h2 class="headline reveal">Have a part in mind?</h2>
+      <p class="lede reveal">Send us your drawing or CAD file and tell us what you need. We'll get back to you with the right process, finish and lead time.</p>
+      <div class="ctas reveal">
+        <a class="cta" href="mailto:adarshmalpeddiwar@gmail.com">Email us</a>
+        <a class="cta ghost" href="tel:+917387973574">Call us</a>
+      </div>
+      <span class="mail reveal">Write to <a href="mailto:adarshmalpeddiwar@gmail.com">adarshmalpeddiwar@gmail.com</a> or call <a href="tel:+917387973574">+91 73879 73574</a></span>
+      <div class="social reveal">
+        <a href="https://www.instagram.com/underdogbuilder/" target="_blank" rel="noopener" aria-label="Instagram: @underdogbuilder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+        <a href="https://x.com/underdogbuilder" target="_blank" rel="noopener" aria-label="X (Twitter): @underdogbuilder"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg></a>
+      </div>
+      <p class="social-label reveal">Follow @underdogbuilder</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 QuickFab. Manufacturing capabilities.</span>
+    <nav aria-label="Processes">
+      <a href="#what">Capabilities</a><a href="#gallery">Gallery</a><a href="#machines">Machines</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const V = name => `assets/video/${name}.mp4`;
+const POSTER = name => `assets/video/${name}.jpg`;
+const IMG = name => `assets/parts/${name}.webp`;
+
+const PROCS = [
+  {
+    id: "milling", name: "CNC Milling", tagline: "Precision, at any quantity.", img: "milling", theme: "",
+    lede: "3- and 5-axis milled parts, from a single prototype to full production runs.",
+    videos: [["milling", "5-axis milling"]],
+    highlights: [["From 1 day", "Lead time"], ["5-axis", "Simultaneous machining"], ["ISO 2768 / 286", "Tolerance standards"], ["1 to 10,000+", "Quantities"]],
+    subs: [["3-axis milling", "Fast, economical machining for pockets, faces and profiles."], ["5-axis milling", "Complex prismatic geometry and undercuts in a single set-up."], ["Drilling & tapping", "Accurate holes, threads and tapped features."]],
+    finishes: ["Bead blasting", "Anodising Type II (9 colours + RAL)", "Powder coating", "Electropolishing", "Passivation", "Electroless nickel", "Gold plating", "Zinc / galvanising", "Black oxide", "Heat treatment"],
+    specs: [["Lead time", "From 1 working day"], ["Tolerances", "ISO 2768 fine/medium · ISO 286 grades 6–8"], ["Quantities", "1 to 10,000+"], ["Inspection", "CMM, FAIR, standard measurement protocol"], ["Certificates", "Material certs 2.1 / 2.2, RoHS, heat-treatment protocols"], ["File formats", "STEP, STP, SLDPRT, IPT, 3DXML, CATPART, PRT, SAT"]]
+  },
+  {
+    id: "turning", name: "CNC Turning", tagline: "Round parts, perfectly true.", img: "turned", theme: "alt",
+    lede: "Shafts, bushings, pins and flanges turned on CNC lathes and turn-mill centres, with tight concentricity and a fine surface finish.",
+    videos: [["turning", "CNC turning"]],
+    highlights: [["From 2 days", "Lead time"], ["Turn-mill", "Live tooling, one set-up"], ["ISO 286 IT7", "Typical tolerance grade"], ["Ra 0.8 µm", "Fine surface finish"]],
+    subs: [["CNC turning", "Outside and inside diameters, faces, grooves and tapers."], ["Threading", "Metric, imperial and custom threads, inside and out."], ["Turn-mill", "Flats, cross holes and slots in the same set-up."]],
+    finishes: ["As turned", "Bead blasting", "Anodising Type II", "Black oxide", "Zinc plating", "Electroless nickel", "Passivation", "Heat treatment", "Knurling"],
+    specs: [["Lead time", "From 2 working days"], ["Tolerances", "ISO 2768 fine/medium · ISO 286 grades 6–8"], ["Inspection", "CMM, roundness and surface-roughness reports"], ["File formats", "STEP, STP, SLDPRT, IPT, DWG, PDF drawing"]]
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const vid = ([name, label]) => `<div class="media"><video muted loop playsinline preload="none" poster="${POSTER(name)}" data-src="${V(name)}"></video><span class="tag">${esc(label)}</span></div>`;
+
+document.getElementById("tiles").innerHTML = PROCS.map(p => `
+  <div class="tile reveal" id="${p.id}">
+    <h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p>
+    <div class="art"><img src="${IMG(p.img)}" alt="${esc(p.name)} parts" loading="lazy"></div>
+  </div>`).join("");
+
+const MACHINES = [
+  { img: "feeler-ftc450", type: "CNC turning centre", name: "Feeler FTC-450", use: "Shafts, bushings, pins and flanges, with turning, threading and grooving in one set-up." },
+  { img: "bfw-bmv60", type: "Vertical machining centre", name: "BFW Chakra BMV 60 TC24", use: "Milled housings, plates and brackets, with a 24-tool automatic tool changer." },
+  { img: "vmp-40a", type: "Vertical machining centre", name: "Feeler VMP-40A", use: "Precision milling, drilling and tapping for prototypes and production batches." }
+];
+document.getElementById("mach").innerHTML = MACHINES.map(m => `
+  <article class="machine reveal">
+    <div class="pic"><img src="assets/machines/${m.img}.jpg" alt="${esc(m.name)}" loading="lazy"></div>
+    <div class="body"><div class="type">${esc(m.type)}</div><h3>${esc(m.name)}</h3><p>${esc(m.use)}</p></div>
+  </article>`).join("");
+
+const GAL = [["v", "milling", "5-axis milling"], ["ph", "milling-1", "Milled parts", "nocap"], ["ph", "milling-2", "Milled components", "nocap"],
+             ["v right", "turning", "CNC turning"], ["ph", "turning-1", "Turned parts", "nocap"], ["ph", "turning-2", "Turned components", "nocap"]];
+document.getElementById("gal").innerHTML = GAL.map(([k, n, label, opt]) => k.startsWith("v")
+  ? `<figure class="${k} reveal"><video muted loop playsinline preload="none" poster="${POSTER(n)}" data-src="${V(n)}"></video><figcaption>${esc(label)}</figcaption></figure>`
+  : `<figure class="ph reveal${opt === "nocap" ? " nocap" : ""}"><img src="assets/parts/${n}.jpg" alt="${esc(label)}" loading="lazy">${opt === "nocap" ? "" : `<figcaption>${esc(label)}</figcaption>`}</figure>`).join("");
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Hero reel: every shop-floor clip in turn, crossfading.
+const reel = document.getElementById("reel");
+const REEL = ["milling", "turning"];
+reel.innerHTML = REEL.map((n, i) => `<video muted playsinline loop ${i ? 'preload="none"' : 'autoplay preload="auto"'} poster="${POSTER(n)}" src="${V(n)}" class="${i ? "" : "on"}"></video>`).join("");
+if (!reduced) {
+  const vs = [...reel.querySelectorAll("video")]; let cur = 0;
+  vs[0].play().catch(() => {});
+  setInterval(() => {
+    const nx = (cur + 1) % vs.length;
+    vs[nx].currentTime = 0; vs[nx].play().catch(() => {});
+    vs[nx].classList.add("on"); vs[cur].classList.remove("on");
+    const prev = vs[cur]; setTimeout(() => prev.pause(), 1100);
+    cur = nx;
+  }, 3500);
+}
+
+// Play section and gallery videos only while on screen.
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduced) v.play().catch(() => {}); }
+  else v.pause();
+}), { threshold: 0.25 });
+document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
+
+// Reveal on scroll.
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => rio.observe(el));
+
+// Highlight the nav link of the section in view.
+const links = [...document.querySelectorAll("#navlinks a")];
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+["what", "gallery", "machines", "contact"].forEach(id => sio.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
