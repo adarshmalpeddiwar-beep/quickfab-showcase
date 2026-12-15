@@ -151,10 +151,11 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
 .machine p { font-size: 16px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
 /* Clients */
-.clients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
-.client { background: var(--bg-alt); border-radius: var(--radius); height: 180px; display: flex; align-items: center; justify-content: center; padding: 32px 36px; }
+.clients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; }
+.client { background: var(--bg-alt); border-radius: var(--radius); height: 170px; display: flex; align-items: center; justify-content: center; padding: 28px 26px; }
 .client img { max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain; }
 .client img.square { max-height: 96px; mix-blend-mode: multiply; }
+.client img.tall { max-height: 84px; }
 #contact { border-top: 1px solid var(--line-soft); }
 
 /* Get in touch */
@@ -286,6 +287,7 @@ footer nav a:hover { color: var(--accent); }
         <div class="client reveal"><img class="square" src="assets/clients/iisc.jpg" alt="Indian Institute of Science (IISc)" loading="lazy"></div>
         <div class="client reveal"><img src="assets/clients/ket.png" alt="KET Instruments" loading="lazy"></div>
         <div class="client reveal"><img src="assets/clients/one-photon.png" alt="One Photon Systems" loading="lazy"></div>
+        <div class="client reveal"><img class="tall" src="assets/clients/hem-dimensions.png" alt="Hem Dimensions" loading="lazy"></div>
       </div>
     </div>
   </section>
