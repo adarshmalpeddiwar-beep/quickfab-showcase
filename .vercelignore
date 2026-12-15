@@ -1,0 +1,8 @@
+.env*
+.git
+.gitignore
+assets/parts/print.webp
+assets/parts/sheet.webp
+assets/video/3d-printing.*
+assets/video/laser-cutting.*
+assets/video/sheetmetal-bending.*
