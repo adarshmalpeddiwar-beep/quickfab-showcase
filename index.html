@@ -28,8 +28,12 @@ a { color: inherit; text-decoration: none; }
 .nav ul { display: flex; gap: 26px; list-style: none; font-size: 13px; }
 .nav ul a { color: rgba(0,0,0,.8); transition: color .2s; }
 .nav ul a:hover, .nav ul a.on { color: var(--accent); }
-.nav-cta { font-size: 12px; font-weight: 500; color: #fff; background: var(--accent); padding: 5px 13px; border-radius: 980px; white-space: nowrap; transition: background .2s; }
-.nav-cta:hover { background: #0077ed; }
+.nav-cta { font-size: 13px; font-weight: 500; color: var(--accent); white-space: nowrap; transition: color .2s; }
+.nav-cta:hover { color: #0077ed; }
+.nav-quote { font-size: 14px; font-weight: 700; letter-spacing: -.1px; color: #fff; background: var(--accent); padding: 8px 18px; border-radius: 980px; white-space: nowrap; box-shadow: 0 0 0 4px rgba(0,113,227,.16), 0 4px 14px rgba(0,113,227,.35); transition: background .2s, box-shadow .2s, transform .2s; }
+.nav-quote:hover { background: #0077ed; box-shadow: 0 0 0 5px rgba(0,113,227,.22), 0 6px 18px rgba(0,113,227,.45); transform: translateY(-1px); }
+.nav-quote:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
+@media (max-width: 560px) { .nav-cta { display: none; } .nav-quote { font-size: 13px; padding: 7px 14px; } }
 
 /* Hero */
 .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; background: #000; }
@@ -227,6 +231,7 @@ footer nav a:hover { color: var(--accent); }
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="nav-cta" href="#contact">Get in touch</a>
+    <a class="nav-quote" href="https://app.quickfab.in">Get instant quote</a>
   </div>
 </header>
 
